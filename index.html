@@ -83,6 +83,34 @@ button:active{transform:scale(.975)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .chart-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.chart-value{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:11px;background:#f7f8fa;font-size:11px}.chart-value b{color:var(--muted);text-transform:capitalize}.page{min-height:100%;}\n
 .custom-select-host,.custom-date-host,.custom-time-host{position:relative;width:100%}.custom-select-source,.custom-date-source,.custom-time-source{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:0;bottom:0;padding:0!important}.custom-control-trigger{width:100%;min-height:44px;text-align:left;border:1px solid #e3e6eb;background:#fafbfc;color:#16191e;border-radius:13px;padding:12px 40px 12px 13px;position:relative}.custom-control-trigger:after{content:'⌄';position:absolute;right:14px;color:#7b818c}.custom-control-panel{display:none;position:absolute;z-index:45;left:0;right:0;top:calc(100% + 6px);max-height:230px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px;box-shadow:0 12px 30px #10182822}.custom-control-panel.open{display:block;animation:fade .16s ease}.custom-option{display:block;width:100%;border:0;background:#fff;text-align:left;padding:11px;border-radius:9px;color:var(--ink)}.custom-option.selected{background:var(--bluebg);color:var(--blue);font-weight:700}.calendar-panel{min-width:260px}.calendar-head{display:flex;align-items:center;justify-content:space-between;padding:5px 3px 10px}.calendar-head button{border:0;border-radius:9px;background:#f1f3f6;width:34px;height:34px;font-size:20px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.calendar-grid span{padding:7px 0;color:var(--muted);font-size:11px}.calendar-grid button{border:0;background:#fff;border-radius:9px;padding:8px 0}.calendar-grid button.chosen{background:#15171b;color:#fff}.calendar-grid button.today{outline:1px solid var(--blue)}.time-picker{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;padding:8px 4px 12px}.time-picker small{display:block;color:var(--muted);margin:0 0 5px}.time-options{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-height:150px;overflow:auto;padding:2px}.time-options button{border:0;border-radius:8px;background:#f5f6f8;padding:8px 3px;color:var(--ink)}.time-options button.selected{background:#15171b;color:#fff;font-weight:700}
+
+
+/* Corrección integral de desplegables: paneles flotantes en capa superior */
+.custom-select-host,.custom-date-host,.custom-time-host{position:relative;display:block;width:100%;min-width:0;z-index:auto}
+.custom-select-source,.custom-date-source,.custom-time-source{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-10000px!important;top:auto!important;padding:0!important}
+.custom-control-trigger{display:flex;align-items:center;width:100%;min-height:52px;padding:12px 42px 12px 14px;border:1px solid #e1e5eb;border-radius:15px;background:#fafbfc;color:#171a20;text-align:left;font-size:16px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;box-shadow:none}
+.custom-control-trigger:after{content:"⌄";position:absolute;right:15px;top:50%;transform:translateY(-55%);color:#78818d;font-size:22px;pointer-events:none}
+.custom-control-panel.portal-panel{display:none;position:fixed!important;z-index:10050!important;left:12px;right:auto;top:12px;max-width:calc(100vw - 24px);width:auto;max-height:min(340px,calc(100dvh - 24px));overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #e2e6ed;border-radius:17px;padding:8px;box-shadow:0 18px 48px #10182835}
+.custom-control-panel.portal-panel.open{display:block;animation:portalIn .16s ease both}
+.custom-control-panel.portal-panel .custom-option{display:flex;width:100%;min-height:44px;align-items:center;padding:11px 12px;border:0;border-radius:11px;background:#fff;color:#20242b;text-align:left;font-size:15px}
+.custom-control-panel.portal-panel .custom-option.selected{background:#edf4ff;color:#2878ec;font-weight:750}
+.portal-panel .calendar-head{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;padding:3px 2px 12px}
+.portal-panel .calendar-head b{text-align:center;font-size:15px;text-transform:capitalize}
+.portal-panel .calendar-head button{width:40px;height:40px;border:0;border-radius:12px;background:#f0f3f7;color:#2878ec;font-size:25px;line-height:1}
+.portal-panel .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.portal-panel .calendar-grid span{display:grid;place-items:center;min-height:30px;color:#7a8492;font-size:12px}
+.portal-panel .calendar-grid button{display:grid;place-items:center;min-width:0;min-height:40px;padding:0;border:0;border-radius:11px;background:#fff;color:#2878ec;font-size:14px}
+.portal-panel .calendar-grid button.today{outline:1px solid #2878ec}
+.portal-panel .calendar-grid button.chosen{background:#15171b;color:#fff;font-weight:800}
+.portal-panel .time-picker{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:8px;align-items:start;padding:5px 2px 12px}
+.portal-panel .time-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:175px;overflow:auto;padding:2px}
+.portal-panel .time-options button{min-height:38px;border:0;border-radius:9px;background:#f2f4f7;color:#20242b}
+.portal-panel .time-options button.selected{background:#15171b;color:#fff}
+.portal-panel [data-time-ok]{margin-top:5px}
+@keyframes portalIn{from{opacity:0;transform:translateY(5px) scale(.99)}to{opacity:1;transform:none}}
+.modal{isolation:isolate}
+@media(max-width:600px){.modal{overflow-x:hidden}.modal .grid2{grid-template-columns:minmax(0,1fr)!important}.custom-control-trigger{min-height:52px}.portal-panel .calendar-grid button{min-height:39px}}
+
 </style>
 </head>
 <body><div id="app">
@@ -199,9 +227,108 @@ function advanceScheduleDate(s){let d=new Date((s.next||today())+'T12:00:00'),fr
 function processDueSchedules(){if(!db||!Array.isArray(db.scheduled))return;const now=new Date();let changed=false;for(const s of db.scheduled){if(s.active===false||!s.next)continue;let guard=0;while(s.active!==false&&s.next&&guard++<120){const time=s.time||'09:00',occ=s.next+'T'+time,due=new Date(occ);if(Number.isNaN(due.getTime())||due>now||s.lastRunKey===occ)break;db.transactions.push({id:uid(),kind:s.kind,name:s.name,amount:s.amount,category:s.category,date:s.next,account:s.account||'Cuenta principal',note:'Registro automático de programación · '+time});s.lastRunKey=occ;changed=true;if(String(s.frequency).toLowerCase()==='personalizada'){s.active=false;break}const next=advanceScheduleDate(s);if(s.end&&next>s.end)s.active=false;else s.next=next;}}if(changed){save();if(['home','moves','scheduled'].includes(page))render();toast('Se han actualizado tus movimientos programados')}}
 
 
-function customOptionLabel(value){const icons={Comida:'🍽️',Vivienda:'🏠',Transporte:'🚗',Servicios:'💡',Salud:'💊',Ocio:'🎮',Mascota:'🐾',Préstamos:'🏦',Salario:'💼',Trabajo:'💻',Ventas:'🛍️',Regalo:'🎁',Inversiones:'📈',Ahorro:'🐷',Viajes:'✈️',Vehículo:'🚘',Tecnología:'📱',Otros:'📌'};return icons[value]?icons[value]+'  '+value:value}function closeCustomPanels(except){document.querySelectorAll('.custom-control-panel.open').forEach(p=>{if(p!==except)p.classList.remove('open')})}
-function enhanceControls(root=document){root.querySelectorAll('select:not([data-customized])').forEach(sel=>{if(sel.closest('.custom-select-host'))return;sel.dataset.customized='1';const host=document.createElement('div');host.className='custom-select-host';sel.parentNode.insertBefore(host,sel);host.appendChild(sel);sel.classList.add('custom-select-source');const trigger=document.createElement('button');trigger.type='button';trigger.className='custom-control-trigger';trigger.textContent=customOptionLabel(sel.selectedOptions[0]?.textContent||'Seleccionar');const panel=document.createElement('div');panel.className='custom-control-panel';Array.from(sel.options).forEach(opt=>{const b=document.createElement('button');b.type='button';b.className='custom-option'+(opt.selected?' selected':'');b.textContent=customOptionLabel(opt.textContent);b.addEventListener('click',()=>{sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));trigger.textContent=customOptionLabel(opt.textContent);panel.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));panel.classList.remove('open')});panel.appendChild(b)});trigger.addEventListener('click',()=>{closeCustomPanels(panel);panel.classList.toggle('open')});sel.addEventListener('change',()=>{trigger.textContent=customOptionLabel(sel.selectedOptions[0]?.textContent||'Seleccionar');panel.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('selected',sel.options[i]?.selected))});host.append(trigger,panel)});root.querySelectorAll('input[type="date"]:not([data-customized])').forEach(inp=>{if(inp.closest('.custom-date-host'))return;inp.dataset.customized='1';const host=document.createElement('div');host.className='custom-date-host';inp.parentNode.insertBefore(host,inp);host.appendChild(inp);inp.classList.add('custom-date-source');const trigger=document.createElement('button');trigger.type='button';trigger.className='custom-control-trigger';const panel=document.createElement('div');panel.className='custom-control-panel calendar-panel';let shown=inp.value?new Date(inp.value+'T12:00:00'):new Date();panel.addEventListener('click',e=>e.stopPropagation());function refresh(){trigger.textContent=inp.value?new Date(inp.value+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'Seleccionar fecha';const y=shown.getFullYear(),m=shown.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),selected=inp.value;panel.innerHTML=`<div class="calendar-head"><button type="button" data-prev>‹</button><b>${shown.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</b><button type="button" data-next>›</button></div><div class="calendar-grid">${['L','M','X','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}${Array(offset).fill('<span></span>').join('')}${Array.from({length:days},(_,i)=>{let n=i+1,k=[y,String(m+1).padStart(2,'0'),String(n).padStart(2,'0')].join('-');return `<button type="button" data-day="${k}" class="${k===localDate()?'today ':''}${k===selected?'chosen':''}">${n}</button>`}).join('')}</div>`;panel.querySelector('[data-prev]').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();shown=new Date(y,m-1,1);refresh();panel.classList.add('open')});panel.querySelector('[data-next]').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();shown=new Date(y,m+1,1);refresh();panel.classList.add('open')});panel.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{inp.value=b.dataset.day;inp.dispatchEvent(new Event('change',{bubbles:true}));panel.classList.remove('open');refresh()}))}refresh();trigger.addEventListener('click',()=>{closeCustomPanels(panel);panel.classList.toggle('open')});inp.addEventListener('change',refresh);host.append(trigger,panel)});root.querySelectorAll('input[type="time"]:not([data-customized])').forEach(inp=>{if(inp.closest('.custom-time-host'))return;inp.dataset.customized='1';const host=document.createElement('div');host.className='custom-time-host';inp.parentNode.insertBefore(host,inp);host.appendChild(inp);inp.classList.add('custom-time-source');const trigger=document.createElement('button');trigger.type='button';trigger.className='custom-control-trigger';const panel=document.createElement('div');panel.className='custom-control-panel time-panel';function refresh(){const [hh,mm]=(inp.value||'09:00').split(':');trigger.textContent=`${hh}:${mm}`;let chosenHour=hh,chosenMinute=mm;panel.innerHTML=`<div class="time-picker"><div><small>Hora</small><div class="time-options">${Array.from({length:24},(_,i)=>{let v=String(i).padStart(2,'0');return `<button type="button" data-hour="${v}" class="${v===hh?'selected':''}">${v}</button>`}).join('')}</div></div><b>:</b><div><small>Minuto</small><div class="time-options">${Array.from({length:60},(_,i)=>{let v=String(i).padStart(2,'0');return `<button type="button" data-minute="${v}" class="${v===mm?'selected':''}">${v}</button>`}).join('')}</div></div></div><button type="button" class="btn" data-time-ok>Aplicar hora</button>`;panel.querySelectorAll('[data-hour]').forEach(b=>b.addEventListener('click',()=>{chosenHour=b.dataset.hour;panel.querySelectorAll('[data-hour]').forEach(x=>x.classList.toggle('selected',x===b))}));panel.querySelectorAll('[data-minute]').forEach(b=>b.addEventListener('click',()=>{chosenMinute=b.dataset.minute;panel.querySelectorAll('[data-minute]').forEach(x=>x.classList.toggle('selected',x===b))}));panel.querySelector('[data-time-ok]').addEventListener('click',()=>{inp.value=chosenHour+':'+chosenMinute;inp.dispatchEvent(new Event('change',{bubbles:true}));refresh();panel.classList.remove('open')})}refresh();trigger.addEventListener('click',()=>{closeCustomPanels(panel);panel.classList.toggle('open')});inp.addEventListener('change',refresh);host.append(trigger,panel)})}
-document.addEventListener('click',e=>{if(!e.target.closest('.custom-select-host,.custom-date-host,.custom-time-host'))closeCustomPanels(null)});
+function customOptionLabel(value){const icons={Comida:'🍽️',Vivienda:'🏠',Transporte:'🚗',Servicios:'💡',Salud:'💊',Ocio:'🎮',Mascota:'🐾',Préstamos:'🏦',Salario:'💼',Trabajo:'💻',Ventas:'🛍️',Regalo:'🎁',Inversiones:'📈',Ahorro:'🐷',Viajes:'✈️',Vehículo:'🚘',Tecnología:'📱',Otros:'📌'};return icons[value]?icons[value]+'  '+value:value}
+function closeCustomPanels(except){
+  document.querySelectorAll('.custom-control-panel.portal-panel.open').forEach(p=>{
+    if(p!==except){p.classList.remove('open');p.remove()}
+  });
+}
+function placePortalPanel(panel,trigger){
+  if(!panel.isConnected)document.body.appendChild(panel);
+  const r=trigger.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
+  const gap=7,desired=Math.min(panel.dataset.kind==='calendar'?340:panel.dataset.kind==='time'?330:260,vh-32);
+  panel.style.position='fixed';panel.style.zIndex='10050';
+  panel.style.width=Math.min(Math.max(r.width,220),vw-24)+'px';
+  panel.style.maxWidth=(vw-24)+'px';panel.style.maxHeight=desired+'px';
+  panel.style.overflowY='auto';panel.style.left=Math.max(12,Math.min(r.left,vw-Math.min(Math.max(r.width,220),vw-24)-12))+'px';
+  panel.style.visibility='hidden';panel.classList.add('open');
+  const h=Math.min(panel.scrollHeight,desired),below=vh-r.bottom-16,above=r.top-16;
+  const top=(below>=Math.min(h,190)||below>=above)?Math.min(r.bottom+gap,vh-h-12):Math.max(12,r.top-h-gap);
+  panel.style.top=top+'px';panel.style.visibility='visible';
+}
+function portalToggle(panel,trigger){
+  panel._trigger=trigger;
+  const wasOpen=panel.classList.contains('open');
+  closeCustomPanels(panel);
+  if(wasOpen){panel.classList.remove('open');panel.remove();return}
+  placePortalPanel(panel,trigger);
+}
+function enhanceControls(root=document){
+  root.querySelectorAll('select:not([data-customized])').forEach(sel=>{
+    if(sel.closest('.custom-select-host'))return;
+    sel.dataset.customized='1';
+    const host=document.createElement('div');host.className='custom-select-host';
+    sel.parentNode.insertBefore(host,sel);host.appendChild(sel);sel.classList.add('custom-select-source');
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='custom-control-trigger';
+    const panel=document.createElement('div');panel.className='custom-control-panel portal-panel';panel.dataset.kind='select';
+    function sync(){
+      trigger.textContent=customOptionLabel(sel.selectedOptions[0]?.textContent||'Seleccionar');
+      panel.querySelectorAll('[data-value]').forEach(b=>b.classList.toggle('selected',b.dataset.value===sel.value));
+    }
+    Array.from(sel.options).forEach(opt=>{
+      const b=document.createElement('button');b.type='button';b.className='custom-option';b.dataset.value=opt.value;
+      b.textContent=customOptionLabel(opt.textContent);
+      b.addEventListener('click',()=>{
+        sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));sync();closeCustomPanels(null);
+      });
+      panel.appendChild(b);
+    });
+    trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();portalToggle(panel,trigger)});
+    panel.addEventListener('click',e=>e.stopPropagation());
+    sel.addEventListener('change',sync);host.append(trigger);sync();
+    // Guardar referencia para actualizar posición si se desplaza el formulario.
+    trigger.addEventListener('focus',()=>{});
+  });
+  root.querySelectorAll('input[type="date"]:not([data-customized])').forEach(inp=>{
+    if(inp.closest('.custom-date-host'))return;
+    inp.dataset.customized='1';
+    const host=document.createElement('div');host.className='custom-date-host';
+    inp.parentNode.insertBefore(host,inp);host.appendChild(inp);inp.classList.add('custom-date-source');
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='custom-control-trigger';
+    const panel=document.createElement('div');panel.className='custom-control-panel calendar-panel portal-panel';panel.dataset.kind='calendar';
+    let shown=inp.value?new Date(inp.value+'T12:00:00'):new Date();
+    function refresh(){
+      trigger.textContent=inp.value?new Date(inp.value+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'Seleccionar fecha';
+      const y=shown.getFullYear(),m=shown.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),selected=inp.value;
+      panel.innerHTML=`<div class="calendar-head"><button type="button" data-prev aria-label="Mes anterior">‹</button><b>${shown.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</b><button type="button" data-next aria-label="Mes siguiente">›</button></div><div class="calendar-grid">${['L','M','X','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}${Array(offset).fill('<span></span>').join('')}${Array.from({length:days},(_,i)=>{const n=i+1,k=[y,String(m+1).padStart(2,'0'),String(n).padStart(2,'0')].join('-');return `<button type="button" data-day="${k}" class="${k===localDate()?'today ':''}${k===selected?'chosen':''}">${n}</button>`}).join('')}</div>`;
+      panel.querySelector('[data-prev]').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();shown=new Date(y,m-1,1);refresh();placePortalPanel(panel,trigger)});
+      panel.querySelector('[data-next]').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();shown=new Date(y,m+1,1);refresh();placePortalPanel(panel,trigger)});
+      panel.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();inp.value=b.dataset.day;inp.dispatchEvent(new Event('change',{bubbles:true}));refresh();closeCustomPanels(null)}));
+    }
+    refresh();trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();portalToggle(panel,trigger)});
+    panel.addEventListener('click',e=>e.stopPropagation());inp.addEventListener('change',refresh);host.append(trigger);
+  });
+  root.querySelectorAll('input[type="time"]:not([data-customized])').forEach(inp=>{
+    if(inp.closest('.custom-time-host'))return;
+    inp.dataset.customized='1';
+    const host=document.createElement('div');host.className='custom-time-host';
+    inp.parentNode.insertBefore(host,inp);host.appendChild(inp);inp.classList.add('custom-time-source');
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='custom-control-trigger';
+    const panel=document.createElement('div');panel.className='custom-control-panel time-panel portal-panel';panel.dataset.kind='time';
+    let chosenHour='09',chosenMinute='00';
+    function refresh(){
+      const parts=(inp.value||'09:00').split(':');chosenHour=parts[0]||'09';chosenMinute=parts[1]||'00';trigger.textContent=`${chosenHour}:${chosenMinute}`;
+      panel.innerHTML=`<div class="time-picker"><div><small>Hora</small><div class="time-options">${Array.from({length:24},(_,i)=>{const v=String(i).padStart(2,'0');return `<button type="button" data-hour="${v}" class="${v===chosenHour?'selected':''}">${v}</button>`}).join('')}</div></div><b>:</b><div><small>Minuto</small><div class="time-options">${Array.from({length:60},(_,i)=>{const v=String(i).padStart(2,'0');return `<button type="button" data-minute="${v}" class="${v===chosenMinute?'selected':''}">${v}</button>`}).join('')}</div></div></div><button type="button" class="btn" data-time-ok>Aplicar hora</button>`;
+      panel.querySelectorAll('[data-hour]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();chosenHour=b.dataset.hour;panel.querySelectorAll('[data-hour]').forEach(x=>x.classList.toggle('selected',x===b))}));
+      panel.querySelectorAll('[data-minute]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();chosenMinute=b.dataset.minute;panel.querySelectorAll('[data-minute]').forEach(x=>x.classList.toggle('selected',x===b))}));
+      panel.querySelector('[data-time-ok]').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();inp.value=chosenHour+':'+chosenMinute;inp.dispatchEvent(new Event('change',{bubbles:true}));refresh();closeCustomPanels(null)});
+    }
+    refresh();trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();portalToggle(panel,trigger)});
+    panel.addEventListener('click',e=>e.stopPropagation());inp.addEventListener('change',refresh);host.append(trigger);
+  });
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.custom-select-host,.custom-date-host,.custom-time-host,.portal-panel'))closeCustomPanels(null);
+});
+let portalRepositionQueued=false;
+function repositionOpenPanels(){
+  if(portalRepositionQueued)return;portalRepositionQueued=true;
+  requestAnimationFrame(()=>{portalRepositionQueued=false;document.querySelectorAll('.portal-panel.open').forEach(p=>{if(p._trigger&&p._trigger.isConnected)placePortalPanel(p,p._trigger);else closeCustomPanels(null)})});
+}
+document.addEventListener('scroll',()=>{
+  document.querySelectorAll('.portal-panel.open').forEach(p=>{if(p._trigger&&p._trigger.isConnected)placePortalPanel(p,p._trigger);else closeCustomPanels(null)});
+},true);
+window.addEventListener('resize',()=>document.querySelectorAll('.portal-panel.open').forEach(p=>{if(p._trigger&&p._trigger.isConnected)placePortalPanel(p,p._trigger);else closeCustomPanels(null)}));
 
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'mis-finanzas-backup.json');toast('Copia de seguridad exportada')}function exportCSV(){let rows=[['Fecha','Tipo','Nombre','Categoría','Importe','Moneda','Cuenta'],...db.transactions.map(t=>[t.date,t.kind,t.name,t.category,t.amount,db.currency,t.account])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'movimientos.csv')}function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object')throw 0;for(const k of ['transactions','scheduled','loans','friends','goals'])if(!Array.isArray(x[k]))x[k]=[];if(confirm('La importación sustituirá los datos actuales. ¿Continuar?')){db={...defaults,...x};save();render();toast('Datos importados')}}catch(err){toast('Archivo de copia no válido')}};r.readAsText(file)}function resetData(){if(confirm('Se borrarán permanentemente los datos guardados en este navegador. ¿Continuar?')){db=JSON.parse(JSON.stringify(defaults));save();go('home');toast('Datos borrados')}}
 // Bloqueo de zoom por pellizco, doble toque y menú de copiar en la interfaz.
