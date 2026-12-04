@@ -228,6 +228,49 @@ body{background:linear-gradient(180deg,#f8faff 0%,#f3f5f9 55%,#f5f6f9 100%);colo
 @media(hover:hover) and (pointer:fine){.item:hover .itemico,.stat:hover .ico,.goalcard:hover .goalemoji{transform:translateY(-3px) rotate(-5deg) scale(1.06);box-shadow:0 8px 18px #3979e822}.nav:hover span:first-child{transform:translateY(-3px) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.logo,.logo:before,.logo:after,.itemico,.stat .ico,.goalemoji,.flag,.nav.active span:first-child,.plus:after,.progress span{animation:none!important}}
 
+
+/* Organización visual: jerarquía, tarjetas y navegación */
+.page{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.pagehead{margin-bottom:18px;align-items:center}
+.pagehead h2{letter-spacing:-.035em}
+.sectiontitle{margin:23px 2px 11px}
+.sectiontitle h3{font-size:15px;letter-spacing:-.02em}
+.card{border-radius:19px}
+.dashboard-block{margin-top:17px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dashboard-metric{min-width:0;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+.dashboard-metric .metric-label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dashboard-metric .metric-value{font-size:clamp(17px,4.8vw,23px);font-weight:850;letter-spacing:-.04em;margin-top:8px;overflow-wrap:anywhere}
+.dashboard-metric .metric-note{font-size:10px;color:var(--muted);margin-top:4px}
+.dashboard-panel{padding:15px;border:1px solid var(--line);border-radius:19px;background:var(--card)}
+.dashboard-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dashboard-panel-head b{font-size:14px}
+.dashboard-link{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:750;padding:5px}
+.dashboard-list{display:flex;flex-direction:column;gap:0}
+.dashboard-list .item{padding:11px 0}
+.dashboard-list .item:first-child{padding-top:2px}
+.dashboard-list .item:last-child{padding-bottom:2px}
+.dashboard-progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.dashboard-progress span{display:block;height:100%;border-radius:99px;background:var(--green);transition:width .55s ease}
+.more-search{margin-bottom:17px}
+.more-group{margin:18px 0 22px}
+.more-group-title{display:flex;align-items:center;gap:9px;margin:0 3px 10px;font-size:13px;font-weight:850;letter-spacing:.01em}
+.more-group-icon{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:var(--greenbg);font-size:16px}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.more-tile{min-width:0;min-height:105px;border:1px solid var(--line);border-radius:17px;background:var(--card);padding:13px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.more-tile:active{transform:scale(.975)}
+.more-tile .tile-icon{width:35px;height:35px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.more-tile b{font-size:12px;line-height:1.2}
+.more-tile small{font-size:10px;line-height:1.35;color:var(--muted)}
+.bottom{grid-template-columns:1fr 1fr 1.12fr 1fr 1fr}
+.bottom .nav{font-size:10px;gap:4px}
+.bottom .nav span{font-size:20px;line-height:1}
+.bottom .plus{width:53px;height:53px;align-self:center;justify-self:center}
+.quick-fab{display:none!important}
+.quick-menu,.quick-backdrop{display:none!important}
+@media(min-width:520px){.dashboard-grid{gap:13px}.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-panel{padding:18px}}
+@media(prefers-reduced-motion:reduce){.dashboard-progress span,.more-tile{transition:none!important}}
+
 </style>
 </head>
 <body><div id="app">
@@ -241,7 +284,13 @@ body{background:linear-gradient(180deg,#f8faff 0%,#f3f5f9 55%,#f5f6f9 100%);colo
 <div class="sectiontitle"><h3>Próximos movimientos</h3></div><div class="card empty">No tienes operaciones programadas.</div>
 <div class="sectiontitle"><h3>Mis metas</h3></div><div class="card"><div class="row"><b>0 metas activas</b><b>0 %</b></div><div class="progress" style="margin:10px 0"><span style="width:0%"></span></div><div class="sub">0,00 € ahorrados de 0,00 €</div></div>
 </main>
-<nav class="bottom" aria-label="Navegación"><button class="nav active" data-page="home" onclick="go('home')"><span>⌂</span>Inicio</button><button class="nav" data-page="moves" onclick="go('moves')"><span>⇄</span>Movimientos</button><button class="plus" onclick="openNew()" aria-label="Nuevo registro">＋</button><button class="nav" data-page="calendar" onclick="go('calendar')"><span>▦</span>Calendario</button><button class="nav" data-page="more" onclick="go('more')"><span>•••</span>Más</button></nav>
+<nav class="bottom" aria-label="Navegación">
+<button class="nav active" data-page="home" onclick="go('home')"><span>⌂</span>Inicio</button>
+<button class="nav" data-page="moves" onclick="go('moves')"><span>⇄</span>Movimientos</button>
+<button class="plus" onclick="openNew()" aria-label="Nuevo registro">＋</button>
+<button class="nav" data-page="accounts" onclick="go('accounts')"><span>▣</span>Cuentas</button>
+<button class="nav" data-page="more" onclick="go('more')"><span>•••</span>Más</button>
+</nav>
 <div id="quickBackdrop" class="quick-backdrop" onclick="toggleQuickMenu(false)" aria-hidden="true"></div>
 <div id="quickMenu" class="quick-menu" aria-hidden="true">
 <button onclick="quickGo('goals')"><span class="qico">🎯</span>Metas de ahorro</button>
@@ -667,6 +716,121 @@ function globalSearch(){modal(`<div class="modalhead"><h3>Buscar en Mis Finanzas
 function runGlobalSearch(q){const box=document.getElementById('globalSearchResults');if(!box)return;q=String(q||'').trim().toLowerCase();if(!q){box.innerHTML='<div class="empty">Escribe para buscar.</div>';return}const out=[];db.transactions.forEach(t=>{if([t.name,t.category,t.note,t.account].some(v=>String(v||'').toLowerCase().includes(q)))out.push({type:'Movimiento',name:t.name||t.category,detail:date(t.date),action:`txDetails('${t.id}')`})});db.loans.forEach(l=>{if(String(l.name).toLowerCase().includes(q))out.push({type:'Préstamo',name:l.name,detail:'Pendiente '+money(l.balance),action:`loanDetails('${l.id}')`})});db.goals.forEach(g=>{if(String(g.name).toLowerCase().includes(q))out.push({type:'Meta',name:g.name,detail:money(g.saved)+' / '+money(g.target),action:`goalDetails('${g.id}')`})});db.scheduled.forEach(s=>{if(String(s.name).toLowerCase().includes(q))out.push({type:'Programación',name:s.name,detail:date(s.next),action:`scheduleForm('${s.id}')`})});box.innerHTML=out.length?out.slice(0,30).map(x=>`<div class="item" onclick="${x.action}"><div class="itemmain"><b>${esc(x.name)}</b><small>${x.type} · ${esc(x.detail)}</small></div><span>›</span></div>`).join(''):'<div class="empty">No se han encontrado resultados.</div>'}
 function more(){return `<div class="pagehead"><div><div class="sub">Organización financiera</div><h2>Más funciones</h2></div></div><div class="field"><button class="btn outline" onclick="globalSearch()">⌕ Buscar en toda la aplicación</button></div><div class="list">${[['accounts','▣','Cuentas','Bancos, efectivo y ahorro'],['calendar','▦','Calendario financiero','Cobros, pagos y vencimientos'],['reports','▥','Estadísticas e informes','Comparativas mensuales y categorías'],['networth','◈','Patrimonio neto','Activos, préstamos y deudas'],['loans','▤','Préstamos','Cuotas y amortizaciones'],['goals','🎯','Metas de ahorro','Objetivos y aportaciones'],['currencies','⇄','Divisas','Tipos de cambio'],['scheduled','◷','Programaciones','Ingresos y pagos recurrentes'],['settings','⚙','Ajustes','Cuentas, presupuesto y copias']].map(([p,i,t,d])=>`<div class="item" onclick="go('${p}')"><div class="itemico">${i}</div><div class="itemmain"><b>${t}</b><small>${d}</small></div><span>›</span></div>`).join('')}<button class="btn outline" onclick="detectDuplicates()">Comprobar movimientos duplicados</button></div>`}
 function loanDetails(id){const l=db.loans.find(x=>x.id===id);if(!l)return;const s=db.scheduled.find(x=>x.loanId===id&&x.active!==false);modal(`<div class="modalhead"><h3>${esc(l.name)}</h3><button class="close" onclick="closeModal()">×</button></div><div class="card"><div class="sub">Capital pendiente</div><div class="amount">${money(l.balance)}</div><div class="progress"><span style="width:${l.principal?Math.min(100,l.paid/l.principal*100):0}%"></span></div><div class="row sub" style="margin-top:8px"><span>Amortizado ${money(l.paid)}</span><span>Inicial ${money(l.principal)}</span></div><div class="row sub" style="margin-top:7px"><span>Intereses pagados</span><b>${money(l.interestPaid||0)}</b></div></div><div class="grid2"><div class="card"><small class="sub">TIN</small><h3>${Number(l.tin||0).toFixed(3)}%</h3></div><div class="card"><small class="sub">TAE</small><h3>${Number(l.tae||0).toFixed(3)}%</h3></div></div><div class="item"><div class="itemmain"><b>Cuota ${money(l.payment)}</b><small>Plazo ${l.termMonths||'—'} meses</small></div></div>${s?`<div class="notice" style="margin:10px 0">Próximo registro automático: ${date(s.next)} a las ${esc(s.time)} · día ${s.anchorDay}. Se registra en la app; no carga tu banco.</div>`:'<div class="notice" style="margin:10px 0">No hay cuotas automáticas activas.</div>'}<div class="notice">Total estimado inicial: ${money(l.totalPayable||0)}. Los intereses se estiman con el TIN y pueden variar respecto al cuadro oficial.</div><div class="sectiontitle"><h3>Historial de pagos</h3></div><div class="list">${(l.payments||[]).slice().reverse().map(p=>`<div class="item"><div class="itemmain"><b>${date(p.date)} ${p.automatic?'· Automático':''}</b><small>Capital ${money(p.capital)} · Interés ${money(p.interest)}</small></div><div class="itemval">${money(p.total)}</div></div>`).join('')||'<div class="empty">Sin pagos registrados.</div>'}</div><div class="btnrow"><button class="btn secondary" onclick="closeModal();loanForm(db.loans.find(x=>x.id==='${id}'))">Editar</button><button class="btn" onclick="loanPayment('${id}')">Registrar pago</button></div><button class="btn outline" style="margin-top:9px" onclick="loanPrepay('${id}')">Amortizar anticipadamente</button><button class="btn outline" style="margin-top:9px" onclick="loanSchedule('${id}')">Cuadro de amortización</button><button class="btn danger" style="margin-top:12px" onclick="deleteLoan('${id}')">Eliminar préstamo</button>`)}
+
+
+// --- Organización visual y navegación principal ---
+function home(){
+ const totals=monthTotals();
+ const assets=assetTotal();
+ let scheduledDeductions=0, deductionCount=0;
+ const upcoming=[];
+ for(const s of db.scheduled||[]){
+  if(!s||s.active===false)continue;
+  if(s.kind==='expense'){
+   let occ=[];try{occ=projectSchedule(s,48)}catch(e){occ=[]}
+   for(const o of occ){
+    if((o.date||'').slice(0,7)!==totals.key)continue;
+    const k=o.date+'T'+(o.time||'09:00');
+    const registered=db.transactions.some(t=>t.scheduleId===s.id&&t.scheduleOccurrence===k);
+    const skipped=(s.skippedOccurrences||[]).some(x=>x.date===o.date&&(x.time||'09:00')===(o.time||'09:00'));
+    if(!registered&&!skipped){scheduledDeductions+=Number(s.amount)||0;deductionCount++;}
+   }
+  }
+  if(s.next)upcoming.push(s);
+ }
+ upcoming.sort((a,b)=>(a.next||'').localeCompare(b.next||''));
+ const projected=assets-scheduledDeductions;
+ const recent=[...(db.transactions||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,4);
+ const goals=db.goals||[];
+ const saved=sum(goals,g=>g.saved||0), target=sum(goals,g=>g.target||0);
+ const goalPct=target?Math.min(100,saved/target*100):0;
+ const activeLoans=(db.loans||[]).filter(l=>!l.closed);
+ const debt=sum(activeLoans,l=>Math.max(0,l.balance||0));
+ const budget=Number(db.monthlyBudget)||0;
+ const budgetPct=budget?Math.min(100,totals.out/budget*100):0;
+ const monthName=new Date().toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+ return `
+ <div class="pagehead">
+  <div><div class="sub">${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</div><h2>Tu resumen 👋</h2></div>
+  <button class="iconbtn" onclick="go('settings')" aria-label="Ajustes">⚙</button>
+ </div>
+ <div class="dashboard-grid">
+  <section class="dashboard-metric">
+   <div class="metric-label">💳 Saldo registrado</div>
+   <div class="metric-value">${money(assets)}</div>
+   <div class="metric-note">Saldo actual en tus cuentas</div>
+  </section>
+  <section class="dashboard-metric" style="border-color:var(--green)">
+   <div class="metric-label">✨ Saldo proyectado</div>
+   <div class="metric-value green">${money(projected)}</div>
+   <div class="metric-note">Después de pagos programados</div>
+  </section>
+ </div>
+ <div class="dashboard-block dashboard-panel">
+  <div class="dashboard-panel-head"><b>Resumen de ${esc(monthName)}</b><button class="dashboard-link" onclick="go('reports')">Ver análisis →</button></div>
+  <div class="dashboard-grid">
+   <div class="dashboard-metric" style="background:var(--soft);border:0"><div class="metric-label">↗ Ingresos</div><div class="metric-value green">${money(totals.inc)}</div></div>
+   <div class="dashboard-metric" style="background:var(--soft);border:0"><div class="metric-label">↘ Gastos</div><div class="metric-value red">${money(totals.out)}</div></div>
+  </div>
+  <div class="row" style="margin-top:13px"><span class="sub">Balance del mes</span><b class="${totals.inc-totals.out>=0?'green':'red'}">${money(totals.inc-totals.out)}</b></div>
+ </div>
+ ${budget>0?`<div class="dashboard-block dashboard-panel">
+  <div class="dashboard-panel-head"><b>📊 Presupuesto mensual</b><button class="dashboard-link" onclick="budgetForm()">Editar</button></div>
+  <div class="row"><span class="sub">Gastado ${money(totals.out)}</span><b>${money(Math.max(0,budget-totals.out))} disponible</b></div>
+  <div class="dashboard-progress"><span style="width:${budgetPct}%"></span></div>
+  <div class="row sub" style="margin-top:7px"><span>Límite ${money(budget)}</span><b>${budgetPct.toFixed(0)} % utilizado</b></div>
+ </div>`:''}
+ <div class="dashboard-block dashboard-panel">
+  <div class="dashboard-panel-head"><b>📅 Próximos pagos y cobros</b><button class="dashboard-link" onclick="go('scheduled')">Ver todos →</button></div>
+  ${upcoming.length?`<div class="dashboard-list">${upcoming.slice(0,3).map(s=>`<div class="item"><div class="itemico">${s.kind==='income'?'↗':'↘'}</div><div class="itemmain"><b>${esc(s.name||'Programación')}</b><small>${date(s.next)} · ${s.kind==='income'?'Ingreso':'Pago'}</small></div><div class="itemval ${s.kind==='income'?'green':'red'}">${s.kind==='income'?'+':'−'}${money(s.amount)}</div></div>`).join('')}</div>`:`<div class="empty">No tienes pagos o cobros programados.</div>`}
+  <div class="row sub" style="margin-top:10px"><span>${deductionCount} pagos pendientes este mes</span><b class="red">−${money(scheduledDeductions)}</b></div>
+ </div>
+ <div class="dashboard-block dashboard-panel">
+  <div class="dashboard-panel-head"><b>💰 Ahorro y deudas</b><button class="dashboard-link" onclick="go('more')">Ver detalles →</button></div>
+  <div class="row"><span class="sub">Ahorrado en metas</span><b>${money(saved)}</b></div>
+  <div class="dashboard-progress"><span style="width:${goalPct}%"></span></div>
+  <div class="row sub" style="margin-top:7px"><span>${goals.length} metas · ${goalPct.toFixed(0)} % del objetivo</span><button class="dashboard-link" onclick="go('goals')">Metas →</button></div>
+  <div class="divider" style="margin:12px 0"></div>
+  <div class="row"><span class="sub">Deuda pendiente</span><b class="${debt?'red':''}">${money(debt)}</b></div>
+  <div class="row sub" style="margin-top:7px"><span>${activeLoans.length} préstamos activos</span><button class="dashboard-link" onclick="go('loans')">Préstamos →</button></div>
+ </div>
+ <div class="dashboard-block dashboard-panel">
+  <div class="dashboard-panel-head"><b>🧾 Actividad reciente</b><button class="dashboard-link" onclick="go('moves')">Ver movimientos →</button></div>
+  ${recent.length?`<div class="dashboard-list">${recent.map(t=>`<div class="item" onclick="txDetails('${t.id}')"><div class="itemico">${categoryIcon(t.category,t.kind)}</div><div class="itemmain"><b>${esc(t.name||txKindLabel(t.kind))}</b><small>${date(t.date)} · ${esc(t.category||'Otros')}</small></div><div class="itemval ${t.kind==='income'?'green':t.kind==='expense'?'red':''}">${t.kind==='income'?'+':t.kind==='expense'?'−':''}${money(t.amount)}</div></div>`).join('')}</div>`:`<div class="empty">Todavía no tienes movimientos.<strong>Empieza con el botón +.</strong></div>`}
+ </div>`;
+}
+function more(){
+ const groups=[
+  {title:'Gestión financiera',icon:'💳',items:[['accounts','▣','Cuentas','Bancos, efectivo y ahorro'],['loans','🏦','Préstamos','Deudas, cuotas e intereses'],['scheduled','◷','Pagos programados','Ingresos y gastos recurrentes'],['networth','◈','Patrimonio neto','Tus activos menos tus deudas']]},
+  {title:'Planificación',icon:'🎯',items:[['goals','🎯','Metas de ahorro','Objetivos y aportaciones'],['calendar','▦','Calendario','Fechas de cobro y vencimientos'],['settings','📊','Presupuesto','Configurar tu límite mensual']]},
+  {title:'Análisis y herramientas',icon:'📈',items:[['reports','▥','Estadísticas','Ingresos, gastos y evolución'],['currencies','⇄','Divisas','Conversor y tipos de cambio']]},
+  {title:'Configuración',icon:'⚙️',items:[['settings','⚙','Ajustes','Perfil, moneda y cuentas']]}
+ ];
+ return `<div class="pagehead"><div><div class="sub">Todo organizado en un solo lugar</div><h2>Más funciones</h2></div></div>
+ <div class="more-search"><button class="btn outline" onclick="globalSearch()">⌕ Buscar en toda la aplicación</button></div>
+ ${groups.map(g=>`<section class="more-group"><h3 class="more-group-title"><span class="more-group-icon">${g.icon}</span>${g.title}</h3><div class="more-grid">${g.items.map(([p,ic,t,d])=>`<button class="more-tile" onclick="${p==='settings'&&t==='Presupuesto'?'budgetForm()':`go('${p}')`}"><span class="tile-icon">${ic}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div></section>`).join('')}
+ <div class="dashboard-panel" style="margin-top:20px"><div class="dashboard-panel-head"><b>Herramientas de mantenimiento</b></div><button class="btn secondary" onclick="detectDuplicates()">Comprobar movimientos duplicados</button><button class="btn outline" style="margin-top:8px" onclick="go('settings')">Copias de seguridad y datos →</button></div>`;
+}
+// Mantiene la pestaña correcta resaltada al entrar en secciones secundarias.
+const __renderOrganizacion = render;
+function render(){
+ const v=document.getElementById('view');if(!v)return;
+ try{
+  const pages={home,moves,scheduled,currencies,goals,loans,settings,accounts:accountsPage,calendar:calendarPage,reports:reportsPage,networth:networthPage,more};
+  v.innerHTML=(pages[page]||home)();
+  if(page==='currencies')convertFx();
+  try{enhanceControls(v)}catch(e){console.error('Controles:',e)}
+  v.classList.remove('page-leaving','settings-enter');
+  document.querySelectorAll('.nav').forEach(n=>{
+   const target=n.dataset.page;
+   n.classList.toggle('active',target===page||(target==='more'&&!['home','moves','accounts'].includes(page)));
+  });
+  const gear=document.querySelector('.top .iconbtn');if(gear)gear.classList.toggle('hidden',page==='settings');
+ }catch(err){
+  console.error('Error al renderizar '+page,err);
+  v.innerHTML=`<div class="card"><h2>No se pudo cargar esta página</h2><p>${esc(err&&err.message||'Error inesperado')}</p><button class="btn" onclick="go('home')">Volver al inicio</button></div>`;
+ }
+}
 
 accountMetaSave();render();processDueSchedules();processReminders();const fxCache=loadCachedFx();if(!fxCache||Date.now()>=fxCache*1000)refreshRates(false);setInterval(processDueSchedules,15000);setInterval(processReminders,60000);
 </script>
