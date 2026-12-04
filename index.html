@@ -133,6 +133,43 @@ html,body{overscroll-behavior-y:none;}
 .modal input,.modal textarea,.modal select,.modal button{touch-action:manipulation;}
 @media(max-width:600px){.modal{max-height:calc(100dvh - env(safe-area-inset-top) - 4px)!important;border-radius:24px 24px 0 0!important;}}
 
+
+/* Corrección global de scroll para TODOS los formularios y ventanas modales.
+   El portal se mantiene fuera de #app para evitar recortes por overflow:hidden. */
+#modalroot{
+  position:fixed!important; inset:0!important; z-index:10000!important;
+  width:100%; height:100%; height:100dvh; overflow:hidden!important;
+  pointer-events:none;
+}
+#modalroot:has(.modalback){pointer-events:auto;}
+#modalroot .modalback{
+  position:fixed!important; inset:0!important; width:100%; height:100%; height:100dvh;
+  display:flex!important; align-items:flex-end!important; justify-content:center!important;
+  overflow:hidden!important; touch-action:pan-y!important; overscroll-behavior:contain!important;
+  padding-top:env(safe-area-inset-top)!important;
+}
+#modalroot .modal{
+  display:block!important; position:relative!important; flex:0 1 auto!important;
+  width:min(520px,100%)!important; max-width:100%!important;
+  height:auto!important; min-height:0!important;
+  max-height:calc(100dvh - env(safe-area-inset-top) - 6px)!important;
+  overflow-x:hidden!important; overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important; overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;
+  padding-bottom:max(28px,env(safe-area-inset-bottom))!important;
+  scroll-padding-bottom:28px;
+}
+#modalroot .modal form{min-height:min-content; padding-bottom:4px;}
+#modalroot .modal .field:last-of-type{margin-bottom:18px;}
+#modalroot .modal input,#modalroot .modal textarea,#modalroot .modal select{scroll-margin:18px;}
+#modalroot .modal .portal-panel{touch-action:pan-y!important; overscroll-behavior:contain!important; -webkit-overflow-scrolling:touch!important;}
+@media(max-width:600px){
+  #modalroot .modal{width:100%!important; max-width:100vw!important; max-height:calc(100dvh - env(safe-area-inset-top) - 4px)!important; border-radius:24px 24px 0 0!important;}
+}
+@supports(height:100svh){
+  #modalroot,#modalroot .modalback{min-height:100svh;}
+}
+
 </style>
 </head>
 <body><div id="app">
@@ -156,7 +193,8 @@ html,body{overscroll-behavior-y:none;}
 <button onclick="quickGo('currencies')"><span class="qico">⇄</span>Divisas</button>
 <button onclick="quickGo('settings')"><span class="qico">⚙</span>Ajustes</button>
 </div><button id="quickFab" class="quick-fab" aria-label="Accesos rápidos" aria-expanded="false" onclick="toggleQuickMenu()">☷</button>
-<div id="modalroot"></div><div id="toast" class="toast"></div></div>
+<div id="toast" class="toast"></div></div>
+<div id="modalroot"></div>
 <script>
 const KEY='mis_finanzas_v2';const defaults={currency:'EUR',transactions:[],scheduled:[],loans:[],friends:[],goals:[],accounts:['Cuenta principal'],monthlyBudget:0,settings:{name:'Mis Finanzas',symbol:'€'}};let db=load();let page='home';let modalType='expense';let filter='Todos';let scheduleFilter='Todos';let moveSearch='';let fx={EUR:1,PHP:60.5,KRW:1548.72,JPY:167.38,USD:1.08,GBP:.87};let fxDate='Cotización de referencia guardada';let fxLastUpdate=null;let fxLoading=false;
 function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('mis_finanzas_v1')||'{}');const x={...defaults,...(raw&&typeof raw==='object'?raw:{})};for(const k of ['transactions','scheduled','loans','friends','goals'])if(!Array.isArray(x[k]))x[k]=[];x.monthlyBudget=Number.isFinite(Number(x.monthlyBudget))?Math.max(0,Number(x.monthlyBudget)):0;if(!Array.isArray(x.accounts)||!x.accounts.length)x.accounts=['Cuenta principal'];if(x.accounts.length===2&&x.accounts.includes('Cuenta principal')&&x.accounts.includes('Efectivo'))x.accounts=['Cuenta principal'];if(!x.accounts.includes('Cuenta principal'))x.accounts.unshift('Cuenta principal');x.accounts=[...new Set(x.accounts)];x.settings={...defaults.settings,...(x.settings||{})};if(!['EUR','PHP','KRW','JPY','USD','GBP'].includes(x.currency))x.currency='EUR';return x}catch(e){return JSON.parse(JSON.stringify(defaults))}}function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('No se pudo guardar: almacenamiento lleno o bloqueado')}}function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}function toBase(v,c=db.currency){return Number(v||0)/(fx[c]||1)}function fromBase(v,c=db.currency){return Number(v||0)*(fx[c]||1)}function money(n,c=db.currency){let v=fromBase(Number(n||0),c);return new Intl.NumberFormat('es-ES',{style:'currency',currency:c,maximumFractionDigits:2}).format(v)}function euro(n){return new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(Number(n||0))}function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}function sum(a,fn){return a.reduce((x,v)=>x+fn(v),0)}function date(s){return s?new Date(s+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'}):'—'}function today(){return localDate()}function monthKey(s=today()){return s.slice(0,7)}function txAmount(t){return Number(t.amount)||0}function signedBalance(){return sum(db.transactions,t=>t.kind==='income'?txAmount(t):t.kind==='expense'?-txAmount(t):t.kind==='friend_in'?-txAmount(t):t.kind==='friend_out'?txAmount(t):0)}function accountBalance(name){return sum(db.transactions,t=>{let a=txAmount(t);if(t.kind==='transfer')return t.fromAccount===name?-a:t.toAccount===name?a:0;if((t.account||'Cuenta principal')!==name)return 0;return t.kind==='income'?a:t.kind==='expense'?-a:t.kind==='friend_in'?-a:t.kind==='friend_out'?a:0})}function categoryIcon(category,kind='expense'){const icons={Comida:'🍽️',Vivienda:'🏠',Transporte:'🚗',Servicios:'💡',Salud:'💊',Ocio:'🎮',Mascota:'🐾',Préstamos:'🏦',Salario:'💼',Trabajo:'💻',Ventas:'🛍️',Regalo:'🎁',Inversiones:'📈',Educación:'📚',Ropa:'👕',Viajes:'✈️',Otros:'📌'};return icons[category]||(kind==='income'?'↗':kind==='expense'?'🛒':'🤝')}
@@ -417,25 +455,5 @@ document.addEventListener('click',e=>{const menu=document.getElementById('quickM
 try{loadCachedFx();render();
 processDueSchedules();setInterval(processDueSchedules,15000);const fxCache=loadCachedFx();if(!fxCache||Date.now()>=fxCache*1000)refreshRates(false)}catch(err){console.error(err);document.getElementById('view').innerHTML='<div class="card"><h2>Mis Finanzas</h2><p>No se pudo cargar el panel. Comprueba los datos guardados o restablece la aplicación desde Ajustes.</p></div>'}
 </script><script>
-// Evita que el gesto de arrastrar en los extremos del formulario active
-// la recarga/desplazamiento de la página en Safari iOS.
-(function installModalScrollGuard(){
-  let startY=0, activeModal=null;
-  document.addEventListener('touchstart',function(e){
-    const m=e.target.closest&&e.target.closest('#modalroot .modal');
-    if(!m||e.touches.length!==1){activeModal=null;return;}
-    activeModal=m;startY=e.touches[0].clientY;
-  },{passive:true,capture:true});
-  document.addEventListener('touchmove',function(e){
-    if(!activeModal||e.touches.length!==1)return;
-    const y=e.touches[0].clientY,dy=y-startY;
-    const top=activeModal.scrollTop<=0;
-    const bottom=activeModal.scrollTop+activeModal.clientHeight>=activeModal.scrollHeight-1;
-    // Solo se cancela el gesto que intenta desplazar más allá de los límites.
-    if((top&&dy>0)||(bottom&&dy<0))e.preventDefault();
-  },{passive:false,capture:true});
-  document.addEventListener('touchend',()=>{activeModal=null;},{passive:true,capture:true});
-  document.addEventListener('touchcancel',()=>{activeModal=null;},{passive:true,capture:true});
-})();
-</script>
+
 </body></html>
